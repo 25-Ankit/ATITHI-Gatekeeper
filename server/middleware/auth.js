@@ -63,20 +63,24 @@ export function requireRole(...roles) {
 }
 
 export function setAuthCookie(res, token) {
+  const sameSite = env.cookieSameSite;
+  const secure = env.isProduction || sameSite === 'none';
   res.cookie(env.cookieName, token, {
     httpOnly: true,
-    secure: env.isProduction,
-    sameSite: env.isProduction ? 'strict' : 'lax',
+    secure,
+    sameSite,
     path: '/',
     maxAge: env.sessionTtlSeconds * 1000,
   });
 }
 
 export function clearAuthCookie(res) {
+  const sameSite = env.cookieSameSite;
+  const secure = env.isProduction || sameSite === 'none';
   res.clearCookie(env.cookieName, {
     httpOnly: true,
-    secure: env.isProduction,
-    sameSite: env.isProduction ? 'strict' : 'lax',
+    secure,
+    sameSite,
     path: '/',
   });
 }

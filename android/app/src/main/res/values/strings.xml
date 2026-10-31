@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ATITHI — THE GATEKEEPER</string>
+    <string name="title_activity_main">ATITHI — THE GATEKEEPER</string>
+    <string name="package_name">com.atithi.thegatekeeper</string>
+    <string name="custom_url_scheme">com.atithi.thegatekeeper</string>
+</resources>

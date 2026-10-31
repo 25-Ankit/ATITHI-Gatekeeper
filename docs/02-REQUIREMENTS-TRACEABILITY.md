@@ -65,6 +65,7 @@
 | G-11 | Records | View visitor entry records | `GET /api/guard/entries` restricted strictly to guard's assigned gate | Implemented and tested | `entries.test.js` |
 | G-12 | SOS | Receive SOS alerts | Socket push `sos:triggered` flashes red alert banner on guard screen | Implemented and tested | `socket.test.js`, `sos.test.js` |
 | G-13 | SOS | Acknowledge & resolve SOS | `POST /api/guard/sos/:id/acknowledge` and `/resolve` | Implemented and tested | `sos.test.js` |
+| G-14 | Manual Entry | Retrospective Walk-in Entry | `POST /api/guard/entries/manual` with `entryMethod: 'MANUAL_RETROSPECTIVE'`, reason validation, gate enforcement, socket & email notice | Implemented and tested | `manualEntry.test.js` |
 
 ---
 
@@ -143,8 +144,8 @@
 ## 10. Traceability Summary Matrix
 
 ```
-Total Tracked Academic Requirements: 60
-Implemented & Integration-Tested:    60 (100.0%)
+Total Tracked Academic Requirements: 61
+Implemented & Integration-Tested:    61 (100.0%)
 Partially Implemented:                0 (  0.0%)
 Missing:                              0 (  0.0%)
 Unverified:                           0 (  0.0%)

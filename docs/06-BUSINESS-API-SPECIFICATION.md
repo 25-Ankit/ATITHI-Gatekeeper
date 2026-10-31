@@ -103,6 +103,17 @@
 
 ### 4.2 Entry & Exit Logging
 - `GET /api/guard/entries`: Lists visitor entries for the guard's assigned checkpoint.
+- `POST /api/guard/entries/manual`: Records a retrospective entry for a visitor who has already entered the society.
+  - Body: `{ "visitorName": "string (required)", "visitorPhone": "string (optional)", "purpose": "string (required)", "residentId": "<id> (required)", "flatId": "<id> (optional)", "gateId": "<id> (required)", "entryAt": "ISO Date (required)", "manualEntryReason": "string (required)", "additionalExplanation": "string (optional)" }`
+  - Business Rules & Security Controls:
+    1. Enforces authenticated `GUARD` role; derives `guardId` strictly from server session (`req.user._id`), never trusting client payload.
+    2. Validates gate checkpoint against the guard's database assigned gates (`assignedGateIds`). Rejects unassigned gate with 403.
+    3. Validates that the destination resident exists, is active, has `role: 'RESIDENT'`, and has an active flat allotted. Rejects mismatched `flatId` with 400.
+    4. Validates actual entry timestamp (`entryAt`): rejects future timestamps with 400; rejects timestamps older than the documented 24-hour retrospective limit with 400.
+    5. Prevents duplicate submissions: rejects submissions for identical visitor, guard, and gate within 1 minute with 409.
+    6. Creates permanent `EntryLog` record with `entryMethod: 'MANUAL_RETROSPECTIVE'`, `visitorType: 'WALK_IN'`, `decision: 'APPROVED'`, server timestamp `recordedAt: now`, and `exitAt: null`. Never creates fake `VisitorPass` or simulated resident approval.
+    7. Emits real-time event `visitor:manual-entry-recorded` to the resident's flat room and society admins. Dispatches asynchronous notification email to resident without exposing credentials or internal tokens. Email failure never rolls back database persistence.
+    8. Enables visitors to be checked out later via `POST /api/guard/entries/:id/check-out`.
 - `POST /api/guard/entries/:id/check-out`: Records visitor departure timestamp (`exitAt: now`). Rejects duplicate checkouts.
 
 ### 4.3 Walk-in Registration

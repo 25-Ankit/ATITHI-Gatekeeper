@@ -76,6 +76,40 @@ npm run dev
 
 ---
 
+## Android Mobile Application (Capacitor)
+
+The mobile edition packages the full ATITHI React frontend inside a native Android shell (`com.atithi.thegatekeeper`) using Capacitor 8.
+
+### Android Build Commands:
+```bash
+# 1. Compile web assets
+npm run build:web
+
+# 2. Sync web assets to Android
+npm run cap:sync
+
+# 3. Assemble Debug APK
+npm run android:build:debug
+```
+
+### Artifact Output:
+- **Debug APK:** `artifacts/atithi-gatekeeper-debug.apk` (or `android/app/build/outputs/apk/debug/app-debug.apk`)
+- **Size:** ~4.0 MB
+- **Package ID:** `com.atithi.thegatekeeper`
+
+### Install on Connected Android Device:
+```bash
+# Forward backend API port to phone over USB
+adb reverse tcp:3001 tcp:3001
+
+# Install APK onto phone
+adb install -r artifacts/atithi-gatekeeper-debug.apk
+```
+
+For complete Android architecture, API connectivity, and release signing details, see [`docs/10-ANDROID-APPLICATION.md`](docs/10-ANDROID-APPLICATION.md).
+
+---
+
 ## License & Copyright
 
 © 2026 **ATITHI — THE GATEKEEPER**. All rights reserved.

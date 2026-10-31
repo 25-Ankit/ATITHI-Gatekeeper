@@ -7,7 +7,9 @@
 //   5. Authenticated users route immediately to their server-verified dashboard.
 //   6. Logout cleanses state and returns to role selection.
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { App as CapApp } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
 import BrandIntro from './components/BrandIntro';
 import RoleSelector, { type Role } from './components/RoleSelector';
 import LoginScreen from './components/LoginScreen';
@@ -28,6 +30,47 @@ function MainApp() {
   const { user, role, loading, logout } = useAuth();
   const [publicView, setPublicView] = useState<PublicView>('intro');
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
+
+  // Native Android hardware back-button handling
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    let isSubscribed = true;
+    const backListenerPromise = CapApp.addListener('backButton', () => {
+      if (!isSubscribed) return;
+
+      // 1. Authenticated dashboard: prevent accidental logout
+      if (user && role) {
+        if (window.history.state && window.history.length > 1) {
+          window.history.back();
+        } else {
+          CapApp.minimizeApp().catch(() => {});
+        }
+        return;
+      }
+
+      // 2. Unauthenticated views: structured hierarchical navigation
+      if (publicView === 'login' || publicView === 'privacy' || publicView === 'terms') {
+        setPublicView('roles');
+        return;
+      }
+
+      if (publicView === 'roles') {
+        setPublicView('intro');
+        return;
+      }
+
+      if (publicView === 'intro') {
+        CapApp.exitApp();
+        return;
+      }
+    });
+
+    return () => {
+      isSubscribed = false;
+      backListenerPromise.then((handle) => handle.remove()).catch(() => {});
+    };
+  }, [user, role, publicView]);
 
   if (loading) {
     return (

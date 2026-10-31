@@ -24,6 +24,9 @@ const DEFAULT_DEV_ORIGINS = [
   'http://localhost:5174',
   'http://127.0.0.1:5173',
   'http://127.0.0.1:5174',
+  'https://localhost',
+  'http://localhost',
+  'capacitor://localhost',
 ];
 
 function parseOriginList(value) {
@@ -100,6 +103,11 @@ export const env = {
   },
   get cookieName() {
     return optional('AUTH_COOKIE_NAME', 'atithi_session');
+  },
+  get cookieSameSite() {
+    const configured = optional('COOKIE_SAME_SITE');
+    if (configured) return configured.toLowerCase();
+    return env.isProduction ? 'strict' : 'lax';
   },
 
   get bcryptRounds() {

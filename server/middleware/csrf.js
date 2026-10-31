@@ -31,8 +31,8 @@ const {
 
   cookieOptions: {
     httpOnly: true,
-    sameSite: env.isProduction ? 'strict' : 'lax',
-    secure: env.isProduction,
+    sameSite: env.cookieSameSite,
+    secure: env.isProduction || env.cookieSameSite === 'none',
     path: '/',
   },
 

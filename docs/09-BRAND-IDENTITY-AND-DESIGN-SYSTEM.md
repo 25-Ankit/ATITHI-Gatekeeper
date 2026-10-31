@@ -36,6 +36,24 @@ ATITHI utilizes a restrained, high-contrast white colour palette with brand gree
 
 ---
 
+## 2.1 Global Button Colour System (Black & Dark-Blue Identity)
+
+While retaining the clean, enterprise-grade white theme across pages, cards, sidebars, tables, and dashboards, all button styles across ATITHI have been updated to a unified black and dark-blue colour palette:
+
+| Variant | Background | Text | Border | Hover State | Active State | Disabled State |
+|---|---|---|---|---|---|---|
+| **Primary** (`btn-primary`) | `#111827` (Near-Black) | `#FFFFFF` | None | `#1F2937` | `#0B1220` | `#D1D5DB` / text `#6B7280` |
+| **Secondary** (`btn-secondary`) | `#1E3A5F` (Dark Blue) | `#FFFFFF` | None | `#274C77` | `#172E4D` | `#D1D5DB` / text `#6B7280` |
+| **Outlined** (`btn-outline`) | `#FFFFFF` (White) | `#17212B` | `1px solid #1E3A5F` | `#F1F5F9` | `#E2E8F0` | `#D1D5DB` / border `transparent` / text `#6B7280` |
+| **Subtle** (`btn-subtle`) | `#F3F4F6` (Light Gray) | `#17212B` | None | `#E5E7EB` | `#D1D5DB` | `#D1D5DB` / text `#6B7280` |
+
+### Application Rules:
+1. **Preserve White Theme:** Dashboards, modals, cards, sidebars, data tables, and forms remain clean white or light backgrounds. Only button-related elements use the dark button system.
+2. **Accessible Semantics:** Emergency and destructive operations (e.g. SOS alerts, declines) retain clear warning icons, text, and accessible semantics while harmonizing with the dark palette.
+3. **Informational Badges:** Status badges (`Approved`, `Active`, `Real-Time Sync`) maintain standard informational green and status colors for immediate comprehension.
+
+---
+
 ## 3. Logo System & Variants
 
 The logo mark unites an architectural entrance portal forming a bold 'A' silhouette enclosed within a contoured security shield with a central keystone diamond.

@@ -3,6 +3,8 @@
  * Handles base URL, cookies, CSRF token lifecycle, and error normalization.
  */
 
+import { Capacitor } from '@capacitor/core';
+
 export class ApiClientError extends Error {
   public statusCode: number;
   public details?: unknown;
@@ -142,6 +144,12 @@ export async function apiClient<T>(endpoint: string, options: RequestOptions = {
     }
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new ApiClientError(408, 'Request timed out. Please check your connection.');
+    }
+    if (Capacitor.isNativePlatform() && !BASE_URL) {
+      throw new ApiClientError(
+        0,
+        'Cannot reach backend: VITE_API_BASE_URL is not set for native Android. Ensure the backend endpoint is configured or forward via ADB reverse (tcp:3001 tcp:3001).'
+      );
     }
     const message = err instanceof Error ? err.message : 'Network error. Please try again.';
     throw new ApiClientError(0, message);

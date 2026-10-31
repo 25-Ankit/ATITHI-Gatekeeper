@@ -112,3 +112,5 @@
 | Account update (A-03, A-07) | Admin user account management and soft-deactivation integrated | **Resolved** |
 | Report export (A-18) | Admin entries and SOS reports endpoints implemented with CSV export button | **Resolved** |
 | Resident visitor history (R-09) | Resident visitor history tab integrated in Resident Dashboard | **Resolved** |
+| Retrospective Manual Entry (G-14) | Guard logs visitors already inside with reason audit, gate validation, socket/email notifications | **Resolved** |
+| Global Button Theme Update | All buttons unified to black and dark-blue tokens with strict preservation of white theme | **Resolved** |

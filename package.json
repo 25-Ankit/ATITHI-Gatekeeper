@@ -7,6 +7,10 @@
     "dev": "vite",
     "server": "node server/index.js",
     "build": "vite build",
+    "build:web": "vite build",
+    "cap:sync": "npx cap sync android",
+    "android:build:debug": "JAVA_HOME=\"${JAVA_HOME:-/home/kali/.locshield-tooling/jdk21/usr/lib/jvm/java-21-openjdk-amd64}\" ANDROID_HOME=\"${ANDROID_HOME:-/home/kali/Android/Sdk}\" PATH=\"$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH\" ./android/gradlew -p android assembleDebug",
+    "android:open": "npx cap open android",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "start": "node server/index.js",
     "bootstrap:admin": "node server/bootstrapAdmin.js",
@@ -14,6 +18,9 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
@@ -33,6 +40,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",

@@ -8,11 +8,16 @@ process.env.NODE_ENV = 'test';
 process.env.CORS_ORIGIN = 'http://localhost:5173';
 process.env.FRONTEND_ORIGINS = 'http://localhost:5173';
 process.env.LOGIN_RATE_MAX = '100'; // Higher limit during testing
+process.env.MONGOMS_STARTUP_TIMEOUT = '30000';
 
 let mongoServer;
 
 beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create();
+  mongoServer = await MongoMemoryServer.create({
+    instance: {
+      launchTimeout: 30000,
+    },
+  });
   const uri = mongoServer.getUri();
   await mongoose.connect(uri, { dbName: 'atithi_test' });
 });
