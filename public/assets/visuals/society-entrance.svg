@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050B14" />
+      <stop offset="60%" stop-color="#08111F" />
+      <stop offset="100%" stop-color="#101B2D" />
+    </linearGradient>
+    <linearGradient id="buildingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="canopyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#08111F" />
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#101B2D" />
+      <stop offset="100%" stop-color="#050B14" />
+    </linearGradient>
+    <radialGradient id="portalGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blurNeon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="800" height="500" fill="url(#skyGrad)" />
+
+  <!-- Stars / Ambient particles -->
+  <circle cx="120" cy="80" r="1.5" fill="#94A3B8" opacity="0.6" />
+  <circle cx="340" cy="60" r="1.2" fill="#94A3B8" opacity="0.5" />
+  <circle cx="680" cy="95" r="1.8" fill="#94A3B8" opacity="0.7" />
+  <circle cx="520" cy="40" r="1.4" fill="#94A3B8" opacity="0.4" />
+
+  <!-- Background Luxury Residential Towers (Silhouettes with warm interior lights) -->
+  <!-- Tower A (Left) -->
+  <rect x="80" y="70" width="140" height="320" fill="url(#buildingGrad)" stroke="#263449" stroke-width="1" />
+  <g fill="#F59E0B" opacity="0.4">
+    <rect x="100" y="90" width="12" height="8" rx="1" />
+    <rect x="130" y="90" width="12" height="8" rx="1" />
+    <rect x="180" y="90" width="12" height="8" rx="1" />
+    <rect x="100" y="120" width="12" height="8" rx="1" />
+    <rect x="160" y="120" width="12" height="8" rx="1" opacity="0.8" fill="#38BDF8" />
+    <rect x="130" y="150" width="12" height="8" rx="1" />
+    <rect x="180" y="150" width="12" height="8" rx="1" />
+    <rect x="100" y="180" width="12" height="8" rx="1" />
+    <rect x="160" y="210" width="12" height="8" rx="1" />
+    <rect x="130" y="240" width="12" height="8" rx="1" />
+  </g>
+
+  <!-- Tower B (Center-Right, Luxury High-Rise) -->
+  <rect x="540" y="40" width="180" height="350" fill="url(#buildingGrad)" stroke="#263449" stroke-width="1" />
+  <g fill="#F8FAFC" opacity="0.3">
+    <rect x="560" y="60" width="16" height="10" rx="1" />
+    <rect x="600" y="60" width="16" height="10" rx="1" fill="#10B981" opacity="0.8" />
+    <rect x="640" y="60" width="16" height="10" rx="1" />
+    <rect x="560" y="90" width="16" height="10" rx="1" />
+    <rect x="640" y="90" width="16" height="10" rx="1" />
+    <rect x="600" y="120" width="16" height="10" rx="1" />
+    <rect x="560" y="150" width="16" height="10" rx="1" />
+    <rect x="640" y="150" width="16" height="10" rx="1" />
+    <rect x="600" y="180" width="16" height="10" rx="1" />
+    <rect x="560" y="210" width="16" height="10" rx="1" />
+    <rect x="600" y="240" width="16" height="10" rx="1" />
+    <rect x="640" y="240" width="16" height="10" rx="1" />
+  </g>
+
+  <!-- Paved Road Approach & Driveway with reflective sheen -->
+  <polygon points="120,440 680,440 760,500 40,500" fill="url(#roadGrad)" />
+  <line x1="400" y1="440" x2="400" y2="500" stroke="#10B981" stroke-width="3" stroke-dasharray="16 12" opacity="0.5" />
+
+  <!-- Security Gate Structure: Architectural Grand Canopy Portal -->
+  <ellipse cx="400" cy="380" rx="260" ry="60" fill="url(#portalGlow)" />
+  
+  <!-- Left Grand Gate Column -->
+  <rect x="220" y="220" width="28" height="170" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <rect x="224" y="230" width="6" height="150" fill="#10B981" filter="url(#blurNeon)" opacity="0.8" />
+
+  <!-- Right Grand Gate Column -->
+  <rect x="552" y="220" width="28" height="170" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <rect x="570" y="230" width="6" height="150" fill="#10B981" filter="url(#blurNeon)" opacity="0.8" />
+
+  <!-- Overhead Cantilever Gate Canopy -->
+  <polygon points="190,210 610,210 590,230 210,230" fill="url(#canopyGrad)" stroke="#10B981" stroke-width="2" />
+  <line x1="200" y1="230" x2="600" y2="230" stroke="#34D399" stroke-width="3" filter="url(#blurNeon)" />
+
+  <!-- Modern Glass Security Guardhouse Cabin -->
+  <rect x="260" y="270" width="110" height="120" rx="6" fill="#08111F" stroke="#263449" stroke-width="2" />
+  <!-- Guardhouse Glass Panoramic Window -->
+  <rect x="270" y="285" width="90" height="50" rx="3" fill="#101B2D" stroke="#38BDF8" stroke-width="1" opacity="0.9" />
+  <line x1="270" y1="310" x2="360" y2="295" stroke="#38BDF8" stroke-width="1" opacity="0.3" />
+  <!-- Guard desk screen inside -->
+  <rect x="300" y="305" width="24" height="16" rx="2" fill="#10B981" opacity="0.9" />
+
+  <!-- Automated Gate Access Barrier Boom Arm -->
+  <g id="barrier-arm">
+    <!-- Pivot post -->
+    <rect x="380" y="325" width="16" height="65" rx="3" fill="#334155" />
+    <circle cx="388" cy="335" r="7" fill="#10B981" />
+    <!-- Horizontal barrier arm with LED security light stripe -->
+    <rect x="395" y="331" width="145" height="8" rx="3" fill="#F8FAFC" />
+    <rect x="400" y="333" width="135" height="4" rx="2" fill="#10B981" filter="url(#blurNeon)" />
+  </g>
+
+  <!-- High-Tech Pedestrian & RFID Access Scanner Post -->
+  <rect x="525" y="315" width="12" height="75" rx="2" fill="#1E293B" stroke="#263449" stroke-width="1" />
+  <circle cx="531" cy="328" r="4" fill="#10B981" filter="url(#blurNeon)" />
+
+  <!-- Society Crest / Architectural Signboard on Canopy -->
+  <rect x="330" y="170" width="140" height="34" rx="6" fill="#08111F" stroke="#10B981" stroke-width="1.5" />
+  <text x="400" y="192" font-family="system-ui, sans-serif" font-size="12" font-weight="900" letter-spacing="0.25em" fill="#F8FAFC" text-anchor="middle">ATITHI</text>
+  <text x="400" y="202" font-family="system-ui, sans-serif" font-size="6.5" font-weight="700" letter-spacing="0.3em" fill="#10B981" text-anchor="middle">THE GATEKEEPER</text>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "name": "ATITHI — THE GATEKEEPER",
+  "short_name": "ATITHI",
+  "description": "ATITHI — THE GATEKEEPER is an intelligent residential society gate-management platform that connects residents, security guards and administrators through secure visitor authorization, digital access management and real-time security notifications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/assets/brand/favicon.svg",
+      "sizes": "48x48 72x72 96x96 128x128 256x256",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/atithi-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/brand/atithi-app-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

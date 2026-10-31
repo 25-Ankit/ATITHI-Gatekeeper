@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 96" fill="none">
+  <!-- Dark container background for dark theme showcases -->
+  <rect width="460" height="96" rx="16" fill="#08111F" stroke="#263449" stroke-width="1.5" />
+  
+  <defs>
+    <linearGradient id="shieldGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <radialGradient id="portalCoreDark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#10B981" />
+    </radialGradient>
+  </defs>
+
+  <!-- Scaled Icon -->
+  <g transform="translate(18, 14) scale(0.68)">
+    <path d="M50 5 L88 20 C88 56 68 84 50 95 C32 84 12 56 12 20 Z" 
+          fill="#101B2D" 
+          stroke="url(#shieldGradDark)" 
+          stroke-width="3.5" 
+          stroke-linejoin="round" />
+    <path d="M50 12 L81 24.5 C81 53 65 77 50 86.5 C35 77 19 53 19 24.5 Z" 
+          fill="#08111F" 
+          stroke="#10B981" 
+          stroke-width="1.2" 
+          stroke-opacity="0.5" />
+    <path d="M30 68 L36 34 L43 34 L38 68 Z" fill="#F8FAFC" />
+    <path d="M70 68 L64 34 L57 34 L62 68 Z" fill="#F8FAFC" />
+    <path d="M33 34 L67 34 L64 28 L36 28 Z" fill="#10B981" />
+    <polygon points="50,18 43,26 57,26" fill="#10B981" />
+    <rect x="36" y="46" width="28" height="4.5" rx="2" fill="#F8FAFC" />
+    <polygon points="50,51 55,57 50,63 45,57" fill="url(#portalCoreDark)" />
+    <path d="M26 71 L74 71 L71 74 L29 74 Z" fill="#10B981" fill-opacity="0.8" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="104" y="50" 
+        font-family="system-ui, -apple-system, 'Inter', sans-serif" 
+        font-size="34" 
+        font-weight="900" 
+        letter-spacing="0.14em" 
+        fill="#F8FAFC">ATITHI</text>
+
+  <!-- Accent pip -->
+  <circle cx="290" cy="41" r="4" fill="#10B981" />
+
+  <!-- Descriptor -->
+  <text x="106" y="71" 
+        font-family="system-ui, -apple-system, 'Inter', sans-serif" 
+        font-size="11.5" 
+        font-weight="700" 
+        letter-spacing="0.32em" 
+        fill="#10B981">THE GATEKEEPER</text>
+</svg>

@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FFFFFF;
+  color: #17212B;
+}
+
+/* Minimal subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+@layer components {
+  /* Global Black & Dark-Blue Button System */
+  .btn-primary {
+    background-color: #111827;
+    color: #FFFFFF;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #1F2937;
+  }
+  .btn-primary:active:not(:disabled) {
+    background-color: #0B1220;
+  }
+  .btn-primary:disabled {
+    background-color: #D1D5DB !important;
+    color: #6B7280 !important;
+    cursor: not-allowed !important;
+  }
+
+  .btn-secondary {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #274C77;
+  }
+  .btn-secondary:active:not(:disabled) {
+    background-color: #172E4D;
+  }
+  .btn-secondary:disabled {
+    background-color: #D1D5DB !important;
+    color: #6B7280 !important;
+    cursor: not-allowed !important;
+  }
+
+  .btn-outline {
+    background-color: #FFFFFF;
+    border: 1px solid #1E3A5F;
+    color: #17212B;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background-color: #F1F5F9;
+  }
+  .btn-outline:active:not(:disabled) {
+    background-color: #E2E8F0;
+  }
+  .btn-outline:disabled {
+    background-color: #D1D5DB !important;
+    border-color: transparent !important;
+    color: #6B7280 !important;
+    cursor: not-allowed !important;
+  }
+
+  .btn-subtle {
+    background-color: #F3F4F6;
+    color: #17212B;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-subtle:hover:not(:disabled) {
+    background-color: #E5E7EB;
+  }
+  .btn-subtle:active:not(:disabled) {
+    background-color: #D1D5DB;
+  }
+  .btn-subtle:disabled {
+    background-color: #D1D5DB !important;
+    color: #6B7280 !important;
+    cursor: not-allowed !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleFadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes turnYAxis {
+  0% {
+    transform: perspective(900px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(900px) rotateY(180deg);
+  }
+  100% {
+    transform: perspective(900px) rotateY(360deg);
+  }
+}
+
+.animate-turn-y-smooth {
+  animation: turnYAxis 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-style: preserve-3d;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
