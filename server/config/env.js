@@ -107,7 +107,7 @@ export const env = {
   get cookieSameSite() {
     const configured = optional('COOKIE_SAME_SITE');
     if (configured) return configured.toLowerCase();
-    return env.isProduction ? 'strict' : 'lax';
+    return env.isProduction ? 'none' : 'lax';
   },
 
   get bcryptRounds() {

@@ -38,12 +38,18 @@ export async function fetchCsrfToken(): Promise<string> {
       });
 
       if (!res.ok) {
-        throw new Error(`Failed to fetch CSRF token (${res.status})`);
+        throw new ApiClientError(res.status, `Failed to fetch CSRF token (${res.status})`);
       }
 
       const data = await res.json();
       memoryCsrfToken = data.csrfToken;
       return memoryCsrfToken as string;
+    } catch (err: unknown) {
+      if (err instanceof ApiClientError) {
+        throw err;
+      }
+      const message = err instanceof Error ? err.message : 'Network error fetching CSRF token';
+      throw new ApiClientError(0, message);
     } finally {
       csrfFetchingPromise = null;
     }
@@ -91,19 +97,19 @@ export async function apiClient<T>(endpoint: string, options: RequestOptions = {
     options.body = JSON.stringify(options.body);
   }
 
-  // Attach CSRF token on state-changing requests
-  if (isStateChanging) {
-    if (!memoryCsrfToken) {
-      memoryCsrfToken = await fetchCsrfToken();
-    }
-    headers.set('x-csrf-token', memoryCsrfToken);
-  }
-
   const timeoutMs = options.timeoutMs || 15000;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
+    // Attach CSRF token on state-changing requests
+    if (isStateChanging) {
+      if (!memoryCsrfToken) {
+        memoryCsrfToken = await fetchCsrfToken();
+      }
+      headers.set('x-csrf-token', memoryCsrfToken);
+    }
+
     const res = await fetch(url, {
       ...options,
       headers,

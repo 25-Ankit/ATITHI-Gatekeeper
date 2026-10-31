@@ -14,6 +14,11 @@ import guardRoutes from './routes/guard.routes.js';
 
 const app = express();
 
+// Enable reverse proxy trust for Render / Cloudflare (ensures X-Forwarded-Proto, secure cookies, and accurate client IPs)
+if (env.isProduction || process.env.TRUST_PROXY === 'true') {
+  app.set('trust proxy', 1);
+}
+
 // CORS — configured for credentials (never wildcard in production)
 const corsOptions = {
   origin: (origin, callback) => {
@@ -32,8 +37,25 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// Request logger
+app.use((req, _res, next) => {
+  console.log(`[HTTP] ${req.method} ${req.originalUrl} Origin=${req.headers.origin || 'none'}`);
+  next();
+});
+
 // Origin validation for state-changing requests
 app.use(originCheck);
+
+// Root welcome & service identification (no auth, no CSRF)
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    service: 'ATITHI — THE GATEKEEPER API',
+    health: '/health',
+    version: '1.0.0',
+    timestamp: new Date().toISOString(),
+  });
+});
 
 // Simple liveness check (no auth, no CSRF)
 app.get('/health', (_req, res) => {

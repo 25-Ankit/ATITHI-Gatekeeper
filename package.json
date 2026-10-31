@@ -10,6 +10,7 @@
     "build:web": "vite build",
     "cap:sync": "npx cap sync android",
     "android:build:debug": "JAVA_HOME=\"${JAVA_HOME:-/home/kali/.locshield-tooling/jdk21/usr/lib/jvm/java-21-openjdk-amd64}\" ANDROID_HOME=\"${ANDROID_HOME:-/home/kali/Android/Sdk}\" PATH=\"$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH\" ./android/gradlew -p android assembleDebug",
+    "android:build:release": "JAVA_HOME=\"${JAVA_HOME:-/home/kali/.locshield-tooling/jdk21/usr/lib/jvm/java-21-openjdk-amd64}\" ANDROID_HOME=\"${ANDROID_HOME:-/home/kali/Android/Sdk}\" PATH=\"$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH\" ./android/gradlew -p android assembleRelease",
     "android:open": "npx cap open android",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "start": "node server/index.js",

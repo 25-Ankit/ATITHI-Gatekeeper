@@ -11,8 +11,8 @@ async function startServer() {
   const server = createServer(app);
   initSocketServer(server);
 
-  server.listen(env.port, () => {
-    console.log(`[server] ATITHI API running on http://localhost:${env.port}`);
+  server.listen(env.port, '0.0.0.0', () => {
+    console.log(`[server] ATITHI API running on http://0.0.0.0:${env.port}`);
     console.log(`[server] Environment: ${env.nodeEnv}`);
   });
 
