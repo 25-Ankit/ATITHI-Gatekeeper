@@ -25,4 +25,14 @@ dist-ssr
 .env
 .env.*
 !.env.example
-.env
+.env.save
+.env.local
+
+# Android local configuration
+android/local.properties
+
+# Local runtime state and build artifacts
+.atithi-runtime/
+artifacts/
+*.apk
+*.aab

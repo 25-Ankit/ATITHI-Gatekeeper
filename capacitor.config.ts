@@ -26,7 +26,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   backgroundColor: '#FFFFFF',
   server: {
-    androidScheme: 'https',
+    androidScheme: isProduction ? 'https' : 'http',
     hostname: 'localhost',
     cleartext: !isProduction,
   },

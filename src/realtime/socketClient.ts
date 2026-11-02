@@ -1,11 +1,16 @@
 import { io, Socket } from 'socket.io-client';
+import { Capacitor } from '@capacitor/core';
 
 let socketInstance: Socket | null = null;
 
+const configuredSocketUrl = (import.meta.env.VITE_SOCKET_URL || '').trim();
+const configuredApiUrl = (import.meta.env.VITE_API_BASE_URL || '').trim();
+const isAbsoluteUrl = (value: string) => /^https?:\/\//i.test(value);
+
 const SOCKET_URL =
-  import.meta.env.VITE_SOCKET_URL ||
-  import.meta.env.VITE_API_BASE_URL ||
-  window.location.origin;
+  configuredSocketUrl ||
+  (isAbsoluteUrl(configuredApiUrl) ? configuredApiUrl : '') ||
+  (Capacitor.isNativePlatform() ? 'http://localhost:3001' : window.location.origin);
 
 /**
  * Creates or retrieves the singleton Socket.IO connection.
